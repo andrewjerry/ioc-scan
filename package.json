@@ -1,0 +1,88 @@
+{
+  "name": "ioc-scan",
+  "version": "0.0.0",
+  "description": "Strict TypeScript IOC and security observable parser with RFC, IANA, and false-positive controls.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "author": "Andrew Jerry",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrewjerry/ioc-scan.git"
+  },
+  "homepage": "https://github.com/andrewjerry/ioc-scan#readme",
+  "bugs": {
+    "url": "https://github.com/andrewjerry/ioc-scan/issues"
+  },
+  "keywords": [
+    "ioc",
+    "defang",
+    "refang",
+    "ipv4",
+    "ipv6",
+    "cidr",
+    "cve",
+    "mitre-attack",
+    "threat-intel",
+    "security"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ipv4": {
+      "types": "./dist/ipv4.d.ts",
+      "default": "./dist/ipv4.js"
+    },
+    "./ipv6": {
+      "types": "./dist/ipv6.d.ts",
+      "default": "./dist/ipv6.js"
+    },
+    "./domain": {
+      "types": "./dist/domain.d.ts",
+      "default": "./dist/domain.js"
+    },
+    "./url": {
+      "types": "./dist/url.d.ts",
+      "default": "./dist/url.js"
+    },
+    "./defang": {
+      "types": "./dist/defang.d.ts",
+      "default": "./dist/defang.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "default": "./dist/dom.js"
+    }
+  },
+  "scripts": {
+    "lint": "biome check src test examples",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "quickstart": "node examples/quickstart.mjs",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "dependencies": {
+    "tldts": "^7.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.0.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

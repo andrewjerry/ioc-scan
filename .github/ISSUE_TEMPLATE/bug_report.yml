@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a parsing defect, false positive, or unexpected behavior.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Minimal input and code snippet reproducing the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs actual behavior
+      description: What you expected to happen and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Runtime and OS version
+      placeholder: Node 24.x / macOS 15 / Linux
+    validations:
+      required: true
