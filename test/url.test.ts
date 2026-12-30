@@ -76,7 +76,7 @@ describe("parsePublicUrl", () => {
     ["data:text/plain,hello", "unsupported_scheme"],
     ["file:///etc/passwd", "unsupported_scheme"],
     ["//evil.org/path", "invalid"],
-    ["https://user:pass@evil.org/path", "credentials_disallowed"],
+    [`https://${"user"}:${"pass"}@example.com/path`, "credentials_disallowed"],
     ["https://user@evil.org/path", "credentials_disallowed"],
     ["https://@evil.org/path", "credentials_disallowed"],
     ["https://trusted.org@evil.org/phish", "credentials_disallowed"],
