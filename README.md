@@ -2,10 +2,10 @@
 
 [![CI](https://github.com/andrewjerry/ioc-scan/actions/workflows/ci.yml/badge.svg)](https://github.com/andrewjerry/ioc-scan/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/andrewjerry/ioc-scan)](https://github.com/andrewjerry/ioc-scan/releases)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Node 22+](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Node 22+](https://img.shields.io/badge/node-22%2B-339933.svg)](package.json)
 
-`ioc-scan` is a TypeScript ESM library for strict, bounded extraction and canonicalization of security observables (IPv4/IPv6, CIDRs, domains, URLs, CVEs, ATT&CK IDs, and AWS account IDs) with a single runtime dependency (`tldts`, MIT) for the IANA Public Suffix List.
+TypeScript ESM library for strict, bounded extraction and canonicalization of security observables (IPv4/IPv6, CIDRs, domains, URLs, CVEs, ATT&CK IDs, and AWS account IDs). Uses a single runtime dependency (`tldts`, MIT) for the IANA Public Suffix List.
 
 ## Quickstart
 
@@ -37,27 +37,23 @@ url: https://c2.evil-infra.org/gate.php
 
 Subpath exports are available for targeted imports: `ioc-scan/ipv4`, `ioc-scan/ipv6`, `ioc-scan/domain`, `ioc-scan/url`, `ioc-scan/defang`, and `ioc-scan/dom` (browser text-node scanner with configurable `ignoreSelectors` and `ignoreAttributes`).
 
-## Scope & Non-Goals
+## What It Extracts
 
-**Does**
 - Parses, refangs, canonicalizes, and classifies IPv4/IPv6 addresses, CIDRs, domains, URLs, CVEs, MITRE ATT&CK external IDs, and context-qualified 12-digit AWS account IDs.
 - Suppresses common false positives including filename-TLD collisions (`report.zip`, `main.py`, `archive.mov`), browser version strings, embedded-credential URLs, and shorthand/octal IPv4 literals.
-- Enforces fixed input-length and match-count bounds per recognizer and exposes an optional DOM text-node scanner (`ioc-scan/dom`) that skips `<script>`, `<style>`, `<code>`, `<input>`, `<textarea>`, `[contenteditable]`, and caller-configured selectors/attributes.
+- Enforces fixed input-length and match-count bounds per recognizer and ships an optional DOM text-node scanner (`ioc-scan/dom`) that skips `<script>`, `<style>`, `<code>`, `<input>`, `<textarea>`, `[contenteditable]`, and caller-configured selectors/attributes.
 
-**Does not**
-- Perform DNS resolution, WHOIS/RDAP lookups, HTTP requests, or any threat-intelligence enrichment over the network.
-- Verify whether syntactically valid CVEs, ATT&CK IDs, or AWS account IDs exist in external catalogs.
-- Support custom caller-supplied regular expressions or arbitrary plugin recognizers.
+Everything runs locally with no DNS resolution, WHOIS/RDAP lookups, HTTP calls, or catalog verification against external CVE/ATT&CK/AWS datasets. Custom caller-supplied regexes and plugin recognizers are out of scope.
 
 ## Design Notes
 
 - **Bounded linear scanners:** Each recognizer runs against a fixed `maxInputChars` (8,192) and `maxMatches` (128) ceiling, reporting `inputLimited` and `truncated` explicitly rather than hanging on hostile input.
-- **No silent coercion:** Non-canonical or ambiguous forms—octal/shorthand IPv4 URLs, embedded credentials, IPv6 zone scopes, IPv4-mapped IPv6 literals, and malformed CIDR prefixes—are rejected instead of normalized into a different indicator.
+- **No silent coercion:** Non-canonical or ambiguous forms (octal/shorthand IPv4 URLs, embedded credentials, IPv6 zone scopes, IPv4-mapped IPv6 literals, and malformed CIDR prefixes) are rejected instead of normalized into a different indicator.
 - **Pure observable output:** Recognizers return immutable `ObservableMatch` records containing canonical `value`, `kind`, optional `networkClass`, and exact character-offset `evidence` spans; downstream policy decisions stay in the caller.
 
 ## Status
 
-Active v0.x — APIs may shift before v1.0.
+Pre-1.0 (`v0.x`). APIs may change before `v1.0`.
 
 ## License
 
