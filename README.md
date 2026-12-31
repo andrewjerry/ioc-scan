@@ -7,6 +7,8 @@
 
 TypeScript ESM library for strict, bounded extraction and canonicalization of security observables (IPv4/IPv6, CIDRs, domains, URLs, CVEs, ATT&CK IDs, and AWS account IDs). Uses a single runtime dependency (`tldts`, MIT) for the IANA Public Suffix List.
 
+Try it in the browser with the [live playground](https://andrewjerry.github.io/ioc-scan/) (text scanner and live DOM scanner, running locally in the tab).
+
 ## Quickstart
 
 ```bash

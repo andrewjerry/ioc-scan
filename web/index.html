@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ioc-scan playground</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="header-row">
+          <h1>ioc-scan</h1>
+          <a
+            class="repo-link"
+            href="https://github.com/andrewjerry/ioc-scan"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+        <p class="subtitle">
+          Browser-only IOC and DOM scanner. Everything runs locally in this tab with no network
+          requests.
+        </p>
+      </header>
+
+      <div class="tablist" role="tablist" aria-label="Scanner mode">
+        <button
+          id="tab-text"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-text"
+        >
+          Text Scanner
+        </button>
+        <button
+          id="tab-dom"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-dom"
+          tabindex="-1"
+        >
+          Live DOM Scanner
+        </button>
+      </div>
+
+      <section id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+        <div class="card">
+          <div class="card-header">
+            <h2>Input text</h2>
+            <div class="presets" role="group" aria-label="Sample inputs">
+              <button type="button" class="btn" data-preset="mixed">Mixed incident note</button>
+              <button type="button" class="btn" data-preset="traps">False-positive traps</button>
+              <button type="button" class="btn" data-preset="defanged">Defanged C2</button>
+            </div>
+          </div>
+          <label class="sr-only" for="text-input">Incident text to scan</label>
+          <textarea id="text-input" rows="6" spellcheck="false"></textarea>
+        </div>
+
+        <div class="card">
+          <h2>Highlighted spans</h2>
+          <div id="text-highlight" class="highlight" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h2>Canonical observables</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">kind</th>
+                  <th scope="col">value</th>
+                  <th scope="col">networkClass</th>
+                  <th scope="col">span</th>
+                </tr>
+              </thead>
+              <tbody id="text-observables"></tbody>
+            </table>
+          </div>
+          <p id="text-empty" class="empty" hidden>No observables matched.</p>
+        </div>
+
+        <div class="card">
+          <h2>Diagnostics</h2>
+          <div id="text-diagnostics" class="diag-grid"></div>
+        </div>
+      </section>
+
+      <section id="panel-dom" role="tabpanel" aria-labelledby="tab-dom" hidden>
+        <div class="card">
+          <div class="card-header">
+            <h2>Mock threat report</h2>
+            <button id="rescan-dom" type="button" class="btn btn-primary">Rescan DOM</button>
+          </div>
+          <div id="dom-fixture" class="fixture">
+            <p>
+              Beacon observed at hxxps[://]c2[.]evil-infra[.]org/gate.php from
+              198[.]51[.]100[.]25 and subnet 203.0.113.40/24. Invalid CIDR 104.16.5.5/33 and octal
+              0177.0.0.1 should be ignored.
+            </p>
+            <p>Inline code sample: <code>198.51.100.99</code></p>
+            <p class="inline-input-row">
+              <label for="fixture-input">Analyst note input:</label>
+              <input id="fixture-input" type="text" value="203.0.113.7" spellcheck="false" />
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Indicator</th>
+                    <th scope="col">Version</th>
+                    <th scope="col">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>198.51.100.42</td>
+                    <td>120.0.0.1</td>
+                    <td>Staging relay</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="note">
+            Skipped by <code>scanDom()</code>: <code>&lt;code&gt;</code> blocks
+            (<code>198.51.100.99</code>), <code>&lt;input&gt;</code> values
+            (<code>203.0.113.7</code>), and the <code>Version</code> table column
+            (<code>120.0.0.1</code>). Malformed CIDR <code>104.16.5.5/33</code> is rejected here
+            instead of degrading to a host IP.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>DOM matches</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">kind</th>
+                  <th scope="col">value</th>
+                  <th scope="col">text</th>
+                  <th scope="col">networkClass</th>
+                </tr>
+              </thead>
+              <tbody id="dom-matches"></tbody>
+            </table>
+          </div>
+          <p id="dom-empty" class="empty" hidden>No observables matched in the fixture.</p>
+        </div>
+
+        <div class="card">
+          <h2>DOM scan diagnostics</h2>
+          <div id="dom-diagnostics" class="diag-grid"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

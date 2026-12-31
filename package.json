@@ -70,6 +70,7 @@
     "lint": "biome check src test examples",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
+    "build:web": "npm run build && node scripts/build-web.mjs",
     "test": "vitest run",
     "quickstart": "node examples/quickstart.mjs",
     "prepublishOnly": "npm run build && npm run test"
