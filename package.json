@@ -1,6 +1,6 @@
 {
   "name": "ioc-scan",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Strict TypeScript IOC and security observable parser with RFC, IANA, and false-positive controls.",
   "license": "Apache-2.0",
   "type": "module",
