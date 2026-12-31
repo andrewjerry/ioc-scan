@@ -51,6 +51,10 @@ Everything runs locally with no DNS resolution, WHOIS/RDAP lookups, HTTP calls, 
 - **No silent coercion:** Non-canonical or ambiguous forms (octal/shorthand IPv4 URLs, embedded credentials, IPv6 zone scopes, IPv4-mapped IPv6 literals, and malformed CIDR prefixes) are rejected instead of normalized into a different indicator.
 - **Pure observable output:** Recognizers return immutable `ObservableMatch` records containing canonical `value`, `kind`, optional `networkClass`, and exact character-offset `evidence` spans; downstream policy decisions stay in the caller.
 
+## Related
+
+- [`dfir-parsekit`](https://github.com/andrewjerry/dfir-parsekit): strict DFIR timestamp math, conservative Base64 recognition, and security-focused User-Agent parsing.
+
 ## Status
 
 Pre-1.0 (`v0.x`). APIs may change before `v1.0`.
