@@ -11,10 +11,20 @@ const vendorDir = path.join(libDir, "vendor");
 
 const tldtsSource = path.join(rootDir, "node_modules", "tldts", "dist", "index.esm.min.js");
 const tldtsTarget = path.join(vendorDir, "tldts.js");
-const staticFiles = ["index.html", "styles.css", "app.js"];
+const staticFiles = [
+  "index.html",
+  "styles.css",
+  "app.js",
+  "aj.svg",
+  "fonts/archivo.woff2",
+  "fonts/archivo.txt",
+  "fonts/plex-mono.woff2",
+  "fonts/plex-mono.txt",
+];
 
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(vendorDir, { recursive: true });
+mkdirSync(path.join(outDir, "fonts"));
 
 const jsFiles = readdirSync(distDir).filter((name) => name.endsWith(".js"));
 if (jsFiles.length === 0) {

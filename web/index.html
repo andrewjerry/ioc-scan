@@ -5,166 +5,237 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
     />
-    <title>ioc-scan playground</title>
+    <meta name="theme-color" content="#f8f8f5" />
+    <meta
+      name="description"
+      content="Extract indicators from plain or defanged text and test which page elements ioc-scan skips. Runs locally in your browser."
+    />
+    <title>ioc-scan — Andrew Jerry</title>
+    <link rel="icon" href="./aj.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="./fonts/archivo.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="./fonts/plex-mono.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
   </head>
-  <body>
-    <main class="container">
-      <header class="header">
-        <div class="header-row">
-          <h1>ioc-scan</h1>
-          <a
-            class="repo-link"
-            href="https://github.com/andrewjerry/ioc-scan"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
+  <body id="top">
+    <a href="#main" class="skip">Skip to scanner</a>
+    <header>
+      <a
+        class="brand"
+        href="https://andrewjerry.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Andrew Jerry home"
+      >
+        <img src="./aj.svg" alt="" width="55" height="33" />
+      </a>
+      <nav aria-label="Main">
+        <a href="https://andrewjerry.github.io/#demos" target="_blank" rel="noopener noreferrer"
+          >Live demos<sup>4</sup></a
+        >
+        <a
+          class="repo"
+          href="https://github.com/andrewjerry/ioc-scan"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.12-.31-.53-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.52 11.52 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.92 1.24 3.23 0 4.63-2.81 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.3c0 .32.22.68.82.57A12 12 0 0 0 12 .3Z"
+            />
+          </svg>
+          GitHub
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-8-8 8 8-8 8" />
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <p class="mono eyebrow">Live demo <span>/</span> 01</p>
+          <h1 translate="no">ioc-scan</h1>
+          <p class="lead">Extract indicators from text or the DOM.</p>
         </div>
-        <p class="subtitle">
-          Browser-only IOC and DOM scanner. Everything runs locally in this tab with no network
-          requests.
-        </p>
-      </header>
-
-      <div class="tablist" role="tablist" aria-label="Scanner mode">
-        <button
-          id="tab-text"
-          class="tab"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          aria-controls="panel-text"
-        >
-          Text Scanner
-        </button>
-        <button
-          id="tab-dom"
-          class="tab"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-dom"
-          tabindex="-1"
-        >
-          Live DOM Scanner
-        </button>
+        <svg class="plate" viewBox="0 0 540 192" fill="none" aria-hidden="true">
+          <path
+            stroke="currentColor"
+            d="M0 7h14M7 0v14M526 7h14M533 0v14M0 185h14M7 178v14M526 185h14M533 178v14"
+          />
+          <path stroke="currentColor" stroke-dasharray="3 5" opacity=".48" d="M7 96H533" />
+          <g id="coil" stroke="var(--blue)" stroke-width="1.65"></g>
+        </svg>
+        <svg
+          class="rosette"
+          viewBox="0 0 112 112"
+          fill="none"
+          stroke="var(--blue)"
+          stroke-width="1.6"
+          aria-hidden="true"
+        ></svg>
       </div>
 
-      <section id="panel-text" role="tabpanel" aria-labelledby="tab-text">
-        <div class="card">
-          <div class="card-header">
-            <h2>Input text</h2>
-            <div class="presets" role="group" aria-label="Sample inputs">
-              <button type="button" class="btn" data-preset="mixed">Mixed incident note</button>
-              <button type="button" class="btn" data-preset="traps">False-positive traps</button>
-              <button type="button" class="btn" data-preset="defanged">Defanged C2</button>
+      <div id="main" class="mode-bar">
+        <div role="tablist" aria-label="Scanner mode">
+          <button id="tab-text" role="tab" aria-selected="true" aria-controls="panel-text">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5h18M3 10h13M3 15h18M3 20h11" />
+            </svg>
+            Text scanner
+          </button>
+          <button
+            id="tab-dom"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-dom"
+            tabindex="-1"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4" />
+            </svg>
+            DOM scanner
+          </button>
+        </div>
+        <p class="privacy">
+          <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="3.5" y="8" width="13" height="10" rx="1" />
+            <path d="M6 8V6a4 4 0 0 1 8 0v2m-4 4v3" />
+          </svg>
+          Runs locally in this tab
+        </p>
+      </div>
+
+      <div class="workbench">
+        <section id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+          <div class="section-title">
+            <h2><label for="text-input">Source text</label></h2>
+            <button id="clear">Clear</button>
+          </div>
+          <div role="group" aria-label="Sample inputs">
+            <button data-preset="mixed">Incident report</button>
+            <button data-preset="defanged">Defanged</button>
+            <button data-preset="traps">False positives</button>
+            <button data-preset="hashes">Hashes</button>
+          </div>
+          <div class="editor">
+            <div class="layers" translate="no">
+              <div id="text-highlight" aria-hidden="true"></div>
+              <textarea
+                id="text-input"
+                name="source"
+                placeholder="Paste a report or try 198[.]51[.]100[.]25…"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                aria-describedby="length"
+              ></textarea>
+            </div>
+            <div class="editor-info">
+              <span>Matched span</span>
+              <span id="length"></span>
             </div>
           </div>
-          <label class="sr-only" for="text-input">Incident text to scan</label>
-          <textarea id="text-input" rows="6" spellcheck="false"></textarea>
-        </div>
+          <p id="example-note" class="note"></p>
+        </section>
 
-        <div class="card">
-          <h2>Highlighted spans</h2>
-          <div id="text-highlight" class="highlight" aria-live="polite"></div>
-        </div>
-
-        <div class="card">
-          <h2>Canonical observables</h2>
-          <div class="table-wrap">
-            <table class="data-table">
+        <section id="panel-dom" role="tabpanel" aria-labelledby="tab-dom" hidden>
+          <div class="section-title">
+            <h2>Page fragment</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div role="group" aria-label="Place test value in">
+            <button data-context="p">Paragraph</button>
+            <button data-context="code">Code</button>
+            <button data-context="input">Input</button>
+            <button data-context="version">Version column</button>
+          </div>
+          <div class="test-field">
+            <label for="test-value">Test value</label>
+            <input
+              id="test-value"
+              name="test-value"
+              type="text"
+              value="198.51.100.42"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+          </div>
+          <div id="dom-fixture" translate="no">
+            <p>hxxps[://]c2[.]relay-lab[.]net/a<br />Subnet 203.0.113.40/24</p>
+            <div id="test-node"></div>
+            <table>
               <thead>
                 <tr>
-                  <th scope="col">kind</th>
-                  <th scope="col">value</th>
-                  <th scope="col">networkClass</th>
-                  <th scope="col">span</th>
+                  <th scope="col">Host</th>
+                  <th scope="col">Version</th>
                 </tr>
               </thead>
-              <tbody id="text-observables"></tbody>
+              <tbody>
+                <tr>
+                  <td>cdn.relay-lab.net</td>
+                  <td id="version"></td>
+                </tr>
+              </tbody>
             </table>
           </div>
-          <p id="text-empty" class="empty" hidden>No observables matched.</p>
-        </div>
+          <p id="context-note" class="note"></p>
+        </section>
 
-        <div class="card">
-          <h2>Diagnostics</h2>
-          <div id="text-diagnostics" class="diag-grid"></div>
-        </div>
-      </section>
-
-      <section id="panel-dom" role="tabpanel" aria-labelledby="tab-dom" hidden>
-        <div class="card">
-          <div class="card-header">
-            <h2>Mock threat report</h2>
-            <button id="rescan-dom" type="button" class="btn btn-primary">Rescan DOM</button>
+        <section class="results" aria-labelledby="result-heading">
+          <div class="section-title">
+            <h2 id="result-heading">Observables<sup id="count"></sup></h2>
+            <button id="copy-all">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <g>
+                  <rect x="8" y="8" width="12" height="13" rx="1" />
+                  <path d="M15 5V3H3v13h2" />
+                </g>
+              </svg>
+              Copy all
+            </button>
           </div>
-          <div id="dom-fixture" class="fixture">
-            <p>
-              Beacon observed at hxxps[://]c2[.]evil-infra[.]org/gate.php from
-              198[.]51[.]100[.]25 and subnet 203.0.113.40/24. Invalid CIDR 104.16.5.5/33 and octal
-              0177.0.0.1 should be ignored.
-            </p>
-            <p>Inline code sample: <code>198.51.100.99</code></p>
-            <p class="inline-input-row">
-              <label for="fixture-input">Analyst note input:</label>
-              <input id="fixture-input" type="text" value="203.0.113.7" spellcheck="false" />
-            </p>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Indicator</th>
-                    <th scope="col">Version</th>
-                    <th scope="col">Notes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>198.51.100.42</td>
-                    <td>120.0.0.1</td>
-                    <td>Staging relay</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p class="note">
-            Skipped by <code>scanDom()</code>: <code>&lt;code&gt;</code> blocks
-            (<code>198.51.100.99</code>), <code>&lt;input&gt;</code> values
-            (<code>203.0.113.7</code>), and the <code>Version</code> table column
-            (<code>120.0.0.1</code>). Malformed CIDR <code>104.16.5.5/33</code> is rejected here
-            instead of degrading to a host IP.
+          <p id="warning" role="alert" hidden></p>
+          <table id="observables" aria-labelledby="result-heading">
+            <thead class="mono">
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Canonical value</th>
+                <th scope="col">Span</th>
+                <th scope="col"><span class="sr">Copy value</span></th>
+              </tr>
+            </thead>
+            <tbody translate="no"></tbody>
+          </table>
+          <p class="note" id="empty" hidden></p>
+          <p class="note" id="span-note"></p>
+          <p class="note" id="hash-note" hidden>
+            The demo flags possible hashes by hex length. <code>recognizeText()</code> skips hashes.
           </p>
-        </div>
-
-        <div class="card">
-          <h2>DOM matches</h2>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">kind</th>
-                  <th scope="col">value</th>
-                  <th scope="col">text</th>
-                  <th scope="col">networkClass</th>
-                </tr>
-              </thead>
-              <tbody id="dom-matches"></tbody>
-            </table>
-          </div>
-          <p id="dom-empty" class="empty" hidden>No observables matched in the fixture.</p>
-        </div>
-
-        <div class="card">
-          <h2>DOM scan diagnostics</h2>
-          <div id="dom-diagnostics" class="diag-grid"></div>
-        </div>
-      </section>
+          <p role="status" id="scan-status" class="sr"></p>
+        </section>
+      </div>
+      <details>
+        <summary>Scan diagnostics <code id="api" translate="no"></code></summary>
+        <div id="diagnostics"></div>
+      </details>
+      <p role="status" id="copy-status"></p>
     </main>
-    <script type="module" src="./app.js"></script>
+    <footer>
+      <a href="https://andrewjerry.github.io/" target="_blank" rel="noopener noreferrer">
+        <img src="./aj.svg" alt="" width="48" height="29" />Andrew Jerry
+      </a>
+      <a href="#top"
+        >Back to top
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20V4m-8 8 8-8 8 8" />
+        </svg>
+      </a>
+    </footer>
   </body>
 </html>
